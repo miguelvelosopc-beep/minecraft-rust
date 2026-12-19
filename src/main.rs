@@ -154,6 +154,9 @@ fn tapped(r: Rect, key: KeyCode) -> bool {
 
 #[macroquad::main("Voxel Rust Mobile")]
 async fn main() {
+    // Touches are handled by the on-screen controls, not as synthetic mouse clicks.
+    simulate_mouse_with_touch(false);
+
     let loaded = load_world();
     let mut blocks = loaded.as_ref().map(|d| d.blocks.clone()).unwrap_or_else(generate_world);
     let mut player = loaded.map(|d| vec3(d.player[0], d.player[1], d.player[2]))
