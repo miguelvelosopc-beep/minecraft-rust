@@ -147,6 +147,10 @@ fn pressed(r: Rect, mouse: MouseButton, key: KeyCode) -> bool {
     is_mouse_button_pressed(mouse) || is_key_pressed(key) ||
         touches().iter().any(|t| t.phase == TouchPhase::Started && r.contains(t.position))
 }
+fn tapped(r: Rect, key: KeyCode) -> bool {
+    is_key_pressed(key) ||
+        touches().iter().any(|t| t.phase == TouchPhase::Started && r.contains(t.position))
+}
 
 #[macroquad::main("Voxel Rust Mobile")]
 async fn main() {
@@ -198,7 +202,7 @@ async fn main() {
         }
 
         let grounded = collides(&blocks, vec3(player.x, player.y - 0.06, player.z));
-        if pressed(jump, MouseButton::Right, KeyCode::Space) && grounded {
+        if tapped(jump, KeyCode::Space) && grounded {
             velocity_y = JUMP_SPEED;
         }
         velocity_y -= GRAVITY * dt;
@@ -243,7 +247,7 @@ async fn main() {
                     blocks.remove(i);
                     last_action = 0.18;
                 }
-            } else if pressed(place, MouseButton::Middle, KeyCode::F) {
+            } else if tapped(place, KeyCode::F) {
                 if let Some((_, place_pos)) = hit {
                     if !is_solid(&blocks, place_pos) {
                         let center = place_pos.center();
@@ -337,4 +341,31 @@ fn save_world(blocks: &[Block], player: Vec3) {
 fn load_world() -> Option<SaveData> {
     let text = fs::read_to_string(SAVE_FILE).ok()?;
     serde_json::from_str(&text).ok()
+}
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn terrain_generation_is_deterministic() {
+        assert_eq!(terrain_height(7, -12), terrain_height(7, -12));
+        assert!((-1..=3).contains(&terrain_height(0, 0)));
+    }
+
+    #[test]
+    fn block_lookup_finds_exact_coordinate() {
+        let blocks = vec![Block { p: I3::new(2, 3, 4), kind: 1 }];
+        assert_eq!(block_index(&blocks, I3::new(2, 3, 4)), Some(0));
+        assert_eq!(block_index(&blocks, I3::new(2, 3, 5)), None);
+    }
+
+    #[test]
+    fn raycast_hits_block_in_front_of_origin() {
+        let blocks = vec![Block { p: I3::new(0, 1, 3), kind: 2 }];
+        let hit = raycast(&blocks, vec3(0.5, 1.5, 0.5), vec3(0.0, 0.0, 1.0));
+        assert!(hit.is_some());
+        assert_eq!(hit.unwrap().0, 0);
+    }
 }
