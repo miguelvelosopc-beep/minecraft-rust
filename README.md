@@ -1,38 +1,50 @@
-# Voxel Rust Mobile — protótipo 0.2
+# Voxel Rust Mobile
 
-Jogo voxel independente escrito em Rust, inspirado no gênero sandbox de blocos. Não utiliza código nem assets proprietários do Minecraft.
+Protótipo de jogo voxel independente escrito em Rust com Macroquad. É inspirado no gênero sandbox de blocos e não utiliza código ou assets proprietários do Minecraft.
 
-## Recursos implementados
+[![Rust CI and builds](https://github.com/miguelvelosopc-beep/minecraft-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/miguelvelosopc-beep/minecraft-rust/actions)
 
-- Renderização 3D com Macroquad.
-- Terreno procedural limitado, com colinas, camadas de solo e árvores simples.
-- Câmera em primeira pessoa, mira central e seleção do bloco apontado.
-- Movimento, colisão básica, gravidade e pulo.
-- Controles touchscreen: direcional, pulo, minerar, colocar e trocar bloco.
-- Hotbar com sete tipos de bloco selecionáveis por toque.
-- Salvamento manual do mundo em `world.json`.
+## O que já existe
+
+- Mundo procedural limitado com colinas, camadas de grama, terra, pedra e areia.
+- Árvores simples.
+- Câmera em primeira pessoa, movimentação, gravidade, pulo e colisão básica.
+- Mineração e colocação de blocos.
+- Sete tipos de blocos e hotbar.
+- Controles touchscreen com direcional, botão de pulo, mineração, colocação e rotação de câmera.
 - Teclado: WASD, espaço, E para minerar, F para colocar, Q para trocar bloco e F5 para salvar.
+- Salvamento manual em `world.json`.
+- Testes automatizados para terreno, busca de blocos e raycast.
 
-## Executar no computador
+## Rodar localmente
 
-Com Rust e Cargo instalados:
+Instale Rust estável pelo site oficial https://www.rust-lang.org/tools/install e execute:
 
 ```bash
-cargo run --release
+cargo run
 ```
 
-## Android
+Para uma compilação otimizada:
 
-Ainda não existe APK compilado e validado. A compilação Android exige Android SDK/NDK e o target Rust correspondente (normalmente `aarch64-linux-android`). Consulte a documentação do [Macroquad](https://macroquad.rs/) e seu [repositório](https://github.com/not-fl3/macroquad).
+```bash
+cargo build --release
+```
 
-## Limitações conhecidas
+## GitHub Actions: compilar sem instalar Rust no PC
 
-- O mundo inicial é limitado; ainda não há chunks infinitos.
-- Colisão simplificada.
-- Salvamento básico, sem restauração refinada da posição do jogador.
-- Ainda não há inventário com quantidades, crafting, mobs, áudio, multiplayer, iluminação dinâmica ou ciclo dia/noite.
-- Raycast por amostragem, sujeito a refinamento.
-- Controles precisam de testes em aparelhos reais.
+O workflow em `.github/workflows/ci.yml` faz:
+
+1. Formatação do código Rust.
+2. Verificação de compilação.
+3. Execução dos testes.
+4. Build otimizado para Linux e Windows.
+5. Build de APK Android ARM64 usando a ferramenta Docker do Macroquad.
+
+Para iniciar manualmente: abra a aba **Actions**, selecione **Rust CI and builds** e clique em **Run workflow**. Ao terminar, abra a execução e baixe os arquivos na seção **Artifacts**. O APK Android aparece como `voxel-rust-android-arm64`; o executável Windows como `voxel-rust-Windows`.
+
+## Estado e limitações
+
+Este ainda é um protótipo. Não há chunks infinitos, inventário com quantidades, crafting, criaturas, áudio, multiplayer, iluminação dinâmica ou ciclo dia/noite. A colisão e o raycast são simplificados. O APK e os executáveis só devem ser considerados prontos depois de uma execução bem-sucedida do workflow e testes em dispositivos reais.
 
 ## Licença
 
