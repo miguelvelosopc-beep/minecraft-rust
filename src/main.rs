@@ -283,6 +283,7 @@ async fn main() {
             z_near: 0.05,
             z_far: 180.0,
             aspect: None,
+            ..Default::default()
         };
 
         clear_background(Color::from_rgba(137, 190, 235, 255));
