@@ -280,8 +280,8 @@ async fn main() {
             target: eye + direction,
             up: vec3(0.0, 1.0, 0.0),
             fovy: 72.0,
-            near: 0.05,
-            far: 180.0,
+            z_near: 0.05,
+            z_far: 180.0,
             aspect: None,
         };
 
@@ -291,7 +291,7 @@ async fn main() {
         for b in &blocks {
             let center = b.p.center();
             let color = TYPES[(b.kind as usize).min(TYPES.len() - 1)].color;
-            draw_cube(center, vec3(1.0, 1.0, 1.0), color, None);
+            draw_cube(center, vec3(1.0, 1.0, 1.0), None, color);
             draw_cube_wires(center, vec3(1.0, 1.0, 1.0), Color::from_rgba(25, 31, 27, 210));
         }
         if let Some((_, p)) = hit {
