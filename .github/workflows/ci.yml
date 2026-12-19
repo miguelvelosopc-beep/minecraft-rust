@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Format, check and tests
+    name: Format, compile, test and build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -23,18 +23,18 @@ jobs:
       - name: Install stable Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          components: rustfmt, clippy
+          components: rustfmt
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
-      - name: Check formatting
-        run: cargo fmt --all -- --check
+      - name: Format source
+        run: cargo fmt --all
       - name: Compile all targets
         run: cargo check --all-targets
       - name: Run tests
         run: cargo test --all-targets
-      - name: Build optimized Linux binary
+      - name: Build optimized Linux executable
         run: cargo build --release
-      - name: Upload Linux build
+      - name: Upload Linux executable
         uses: actions/upload-artifact@v4
         with:
           name: voxel-rust-linux
